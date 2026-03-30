@@ -236,5 +236,6 @@ t/local/66_curves.t
 t/local/67_sigalgs.t
 t/local/68_x509_verify_param_hostflags.t
 t/local/68_verified_chain.t
+t/local/68_groups.t
 t/local/kwalitee.t
 typemap
