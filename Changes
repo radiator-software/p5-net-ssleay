@@ -1,5 +1,10 @@
 Revision history for Perl extension Net::SSLeay.
 
+????
+	- In Net::SSLeay::Handle, perform character set and length validation on the
+	  server hostname and port number before connecting via a proxy. Remediates
+	  CVE-2026-92292. Thanks to Michal Josef Špaček for the report.
+
 1.97_02 2026-12-17
 	- Document Net-SSLeay's support for OpenSSL 4.0 and LibreSSL 4.3.
 	- Fix ten memory leaks in 39_pkcs12.t, caused by memory allocated to four
