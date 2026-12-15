@@ -54,10 +54,9 @@ you need to add to your program is the tie function as in:
 
 =cut
 
-use vars qw(@ISA @EXPORT_OK $VERSION);
-@ISA = qw(Exporter);
-@EXPORT_OK = qw(shutdown);
-$VERSION = '1.97_01';
+our @ISA = qw(Exporter);
+our @EXPORT_OK = qw(shutdown);
+our $VERSION = '1.97_01';
 
 my $Initialized;       #-- only _initialize() once
 my $Debug = 0;         #-- pretty hokey
