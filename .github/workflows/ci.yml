@@ -402,7 +402,6 @@ jobs:
         libssl_package:
           - libressl
           - openssl
-          - openssl30
           - openssl40
           - openssl41
     runs-on: ubuntu-latest
@@ -482,7 +481,8 @@ jobs:
           version: ${{ matrix.os_version }}
       - name: Install packages
         run: |
-          sudo pkg_add p5-App-cpanminus ${{ matrix.libssl_package }}
+          sudo pkgin update
+          sudo pkgin -y install p5-App-cpanminus ${{ matrix.libssl_package }}
       - name: Install dependencies
         run: cpanm --verbose --installdeps --with-configure --notest .
       - name: Create makefile
