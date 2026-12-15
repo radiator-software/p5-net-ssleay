@@ -482,7 +482,7 @@ jobs:
           version: ${{ matrix.os_version }}
       - name: Install packages
         run: |
-          sudo pkg_add install -y p5-App-cpanminus ${{ matrix.libssl_package }}
+          sudo pkg_add p5-App-cpanminus ${{ matrix.libssl_package }}
       - name: Install dependencies
         run: cpanm --verbose --installdeps --with-configure --notest .
       - name: Create makefile
