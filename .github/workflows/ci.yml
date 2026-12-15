@@ -406,6 +406,9 @@ jobs:
           - openssl40
           - openssl41
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: cpa.sh {0}
     steps:
       - uses: actions/checkout@v7
       - name: Start VM
@@ -433,6 +436,9 @@ jobs:
           - '7.9'
           - '8.0'
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: cpa.sh {0}
     steps:
       - uses: actions/checkout@v7
       - name: Start VM
@@ -464,6 +470,9 @@ jobs:
           - libressl
           - openssl
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: cpa.sh {0}
     steps:
       - uses: actions/checkout@v7
       - name: Start VM
@@ -473,8 +482,7 @@ jobs:
           version: ${{ matrix.os_version }}
       - name: Install packages
         run: |
-          sudo pkgin update
-          sudo pkgin -y install p5-App-cpanminus ${{ matrix.libssl_package }}
+          sudo pkg_add install -y p5-App-cpanminus ${{ matrix.libssl_package }}
       - name: Install dependencies
         run: cpanm --verbose --installdeps --with-configure --notest .
       - name: Create makefile
