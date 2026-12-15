@@ -18,6 +18,9 @@ Revision history for Perl extension Net::SSLeay.
 	  not being freed before they are garbage-collected. Thanks to NATARAJ (Nikolay
 	  Shaplov) for the patch.
 	- Ensure Net-SSLeay and its test suite behave correctly under Perl 5.44.
+	- Remove the dependency on the AutoLoader, DynaLoader and vars modules - none
+	  of these are necessary when running under Perl 5.8.1 onwards. Thanks to
+	  Graham Knop for the patch.
 
 1.97_01 2026-09-30
 	- Support for OpenSSL 4.0.0. Contributed by Michal Josef Špaček.
