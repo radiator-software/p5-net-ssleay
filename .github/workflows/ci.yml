@@ -391,79 +391,98 @@ jobs:
       - name: Run tests on ${{ matrix.platform.name }}
         run: docker run --rm --interactive --platform ${{ matrix.platform.docker_platform }} --mount type=bind,source=$(pwd),target=/host ${{ matrix.platform.name }}/ubuntu:latest bash -c 'apt update && apt install -y cpanminus make gcc openssl libssl-dev zlib1g-dev && . /etc/os-release && if [ "$(echo $VERSION_ID | cut -d. -f1)" -ge 24 ]; then apt install -y libcrypt-dev; fi && perl -V && cd /host && cpanm --notest --verbose --installdeps . || find /root/.cpanm/work/ -type f | xargs cat; perl Makefile.PL && make test'
 
-  BSDs:
-    runs-on: ubuntu-latest
-
-    name: ${{ matrix.os.pretty_name }} ${{ matrix.os.version }}
-
+  freebsd:
+    name: FreeBSD ${{ matrix.os_version }} (${{ matrix.libssl_package }})
     strategy:
       fail-fast: false
       matrix:
-        os:
-          - name: freebsd
-            pretty_name: FreeBSD 13.5 (OpenSSL default)
-            version: '13.5'
-            pkginstall: pkg install -y p5-ExtUtils-MakeMaker p5-App-cpanminus
-          - name: freebsd
-            pretty_name: FreeBSD 13.5 (OpenSSL 3.5)
-            version: '13.5'
-            pkginstall: pkg install -y p5-ExtUtils-MakeMaker p5-App-cpanminus openssl35
-          - name: freebsd
-            pretty_name: FreeBSD 13.5 (LibreSSL)
-            version: '13.5'
-            pkginstall: pkg install -y p5-ExtUtils-MakeMaker p5-App-cpanminus libressl libressl-devel
-          - name: freebsd
-            pretty_name: FreeBSD 14.3 (OpenSSL default)
-            version: '14.3'
-            pkginstall: pkg install -y p5-ExtUtils-MakeMaker p5-App-cpanminus
-          - name: freebsd
-            pretty_name: FreeBSD 14.3 (OpenSSL 3.5)
-            version: '14.3'
-            pkginstall: pkg install -y p5-ExtUtils-MakeMaker p5-App-cpanminus openssl35
-          - name: freebsd
-            pretty_name: FreeBSD 14.3 (LibreSSL)
-            version: '14.3'
-            pkginstall: pkg install -y p5-ExtUtils-MakeMaker p5-App-cpanminus libressl libressl-devel
-          - name: openbsd
-            pretty_name: OpenBSD
-            version: '7.6'
-            pkginstall: pkg_add curl
-          - name: openbsd
-            pretty_name: OpenBSD
-            version: '7.7'
-            pkginstall: pkg_add curl
-          - name: netbsd
-            pretty_name: NetBSD
-            version: '10.1'
-            pkginstall: sudo pkgin update && sudo pkgin -y install p5-App-cpanminus
-          - name: netbsd
-            pretty_name: NetBSD
-            version: '11.0'
-            pkginstall: sudo pkgin update && sudo pkgin -y install p5-App-cpanminus
-
+        os_version:
+          - '14.5'
+          - '15.1'
+        libssl_package:
+          - libressl
+          - openssl
+          - openssl30
+          - openssl40
+          - openssl41
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          submodules: recursive
-
-      - name: Test on ${{ matrix.os.name }}
+      - uses: actions/checkout@v7
+      - name: Start VM
         uses: cross-platform-actions/action@master
+        with:
+          operating_system: freebsd
+          version: ${{ matrix.os_version }}
+      - name: Install packages
+        run: sudo pkg install -y p5-ExtUtils-MakeMaker p5-App-cpanminus ${{ matrix.libssl_package }}
+      - name: Install dependencies
+        run: cpanm --verbose --installdeps --with-configure --notest .
+      - name: Create makefile
+        run: echo n | perl Makefile.PL
+      - name: Build and test
+        run: make test
         env:
           AUTOMATED_TESTING: 1
-        with:
-          operating_system: ${{ matrix.os.name }}
-          version: ${{ matrix.os.version }}
-          shell: bash
 
-          # Makefile.PL interacts with the TTY, which tricks up the runner.
-          # Thus the piped “echo n”.
-          #
-          run: |
-            sudo ${{ matrix.os.pkginstall }};
-            which cpanm || curl https://cpanmin.us | perl - --sudo App::cpanminus
-            cpanm --verbose --notest --installdeps --with-configure .;
-            echo n | perl Makefile.PL;
-            make test;
+  openbsd:
+    name: OpenBSD ${{ matrix.os_version }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os_version:
+          - '7.9'
+          - '8.0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start VM
+        uses: cross-platform-actions/action@master
+        with:
+          operating_system: openbsd
+          version: ${{ matrix.os_version }}
+      - name: Install dependencies
+        run: |
+          sudo pkg_add curl
+          curl https://cpanmin.us | perl - --sudo App::cpanminus
+          cpanm --verbose --installdeps --with-configure --notest .
+      - name: Create makefile
+        run: echo n | perl Makefile.PL
+      - name: Build and test
+        run: make test
+        env:
+          AUTOMATED_TESTING: 1
+
+  netbsd:
+    name: NetBSD ${{ matrix.os_version }} (${{ matrix.libssl_package }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os_version:
+          - '10.2'
+          - '11.1'
+        libssl_package:
+          - libressl
+          - openssl
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start VM
+        uses: cross-platform-actions/action@master
+        with:
+          operating_system: netbsd
+          version: ${{ matrix.os_version }}
+      - name: Install packages
+        run: |
+          sudo pkgin update
+          sudo pkgin -y install p5-App-cpanminus ${{ matrix.libssl_package }}
+      - name: Install dependencies
+        run: cpanm --verbose --installdeps --with-configure --notest .
+      - name: Create makefile
+        run: echo n | perl Makefile.PL
+      - name: Build and test
+        run: make test
+        env:
+          AUTOMATED_TESTING: 1
 
   cygwin:
     runs-on: windows-latest
