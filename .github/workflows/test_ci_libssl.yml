@@ -28,7 +28,7 @@ jobs:
         run: |
           tag="${{ inputs.libssl }}-${{ inputs.libssl_version }}"
           curl -L "https://github.com/p5-net-ssleay/ci-libssl/releases/download/$tag/$tag-${{ inputs.runs_on }}.tar.xz" \
-                                                                                                                            | tar -C $HOME -Jx
+            | tar -C $HOME -Jx
       - name: Install dependencies
         run: cpanm --verbose --installdeps --notest .
       - name: Create makefile
