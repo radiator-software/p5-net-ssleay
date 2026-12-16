@@ -35,6 +35,7 @@ jobs:
         run: |
           LD_LIBRARY_PATH="$HOME/libssl/lib" \
           OPENSSL_PREFIX="$HOME/libssl" \
+          PERL_MM_OPT='CCFLAGS="-Werror=discarded-qualifiers"' \
             perl Makefile.PL
       - name: Build
         run: |
