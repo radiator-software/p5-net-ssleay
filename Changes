@@ -33,6 +33,7 @@ Revision history for Perl extension Net::SSLeay.
 	  potentially causing unexpected behaviour when building Net-SSLeay under
 	  versions of Perl before 5.38 that do not have a newer version of
 	  ExtUtils::ParseXS installed.
+	- Document Net-SSLeay's support for OpenSSL 4.1.
 
 1.97_01 2026-09-30
 	- Support for OpenSSL 4.0.0. Contributed by Michal Josef Špaček.
