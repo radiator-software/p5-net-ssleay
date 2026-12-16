@@ -7051,13 +7051,15 @@ SSL_set_state(ssl,state)
      SSL *	ssl
      int        state
   CODE:
-#if OPENSSL_VERSION_NUMBER >= 0x10100000L
+#if OPENSSL_VERSION_NUMBER >= 0x10100000L /* OpenSSL >= 1.1.0 */
       /* not available */
-#elif defined(OPENSSL_NO_SSL_INTERN)
+#else /* Really an #elif */
+#if defined(OPENSSL_NO_SSL_INTERN)
    SSL_set_state(ssl,state);
 #else
   ssl->state = state;
-#endif
+#endif /* defined(OPENSSL_NO_SSL_INTERN) */
+#endif /* OpenSSL >= 1.1.0 */
 
 #if OPENSSL_VERSION_NUMBER < 0x10100000L
 long
@@ -7606,20 +7608,22 @@ SSL_get_keyblock_size(s)
 	int md_size = -1;
 	c = s->enc_read_ctx->cipher;
 	iv_length = EVP_CIPHER_iv_length(c);
-#if OPENSSL_VERSION_NUMBER >= 0x10001000L
+#if OPENSSL_VERSION_NUMBER >= 0x10001000L /* OpenSSL >= 1.0.1 */
 	if (EVP_CIPHER_mode(c) == EVP_CIPH_GCM_MODE ||
 	    EVP_CIPHER_mode(c) == EVP_CIPH_CCM_MODE)
 		iv_length = 4;
 	h = NULL;
 	if (s->s3)
 	    md_size = s->s3->tmp.new_mac_secret_size;
-#elif OPENSSL_VERSION_NUMBER >= 0x00909000L
+#else /* Really an #elif */
+#if OPENSSL_VERSION_NUMBER >= 0x00909000L /* OpenSSL >= 0.9.9 */
 	h = EVP_MD_CTX_md(s->read_hash);
 	md_size = EVP_MD_size(h);
 #else
 	h = s->read_hash;
 	md_size = EVP_MD_size(h);
-#endif
+#endif /* OpenSSL >= 0.9.9 */
+#endif /* OpenSSL >= 1.0.1 */
 	/* No digest if e.g., AEAD cipher */
 	RETVAL = (md_size >= 0) ? (2 * (EVP_CIPHER_key_length(c) +
 				       md_size +

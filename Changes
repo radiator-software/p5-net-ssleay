@@ -23,11 +23,16 @@ Revision history for Perl extension Net::SSLeay.
 	  Graham Knop for the patch.
 	- Eliminate discarded qualifier compiler warnings under OpenSSL 4.0.0 and
 	  above. This occurred because several functions that accept or return
-	  various `X509_*` and `ASN1_*` types now include `const` qualifiers for those
+	  various X509_* and ASN1_* types now include const qualifiers for those
 	  types in OpenSSL 4.0.0 onwards. Thanks to Shoichi Kaji for the patch.
 	- Eliminate a discarded qualifier compiler warning under LibreSSL 4.0.0 and
 	  above. This occurred because X509_LOOKUP_hash_dir's return type includes a
 	  const qualifier in LibreSSL 4.0.0 onwards.
+	- Avoid using the #elif C preprocessor directive in SSLeay.xs due to a bug
+	  in ExtUtils::ParseXS <= 3.47 that results in the directive being ignored,
+	  potentially causing unexpected behaviour when building Net-SSLeay under
+	  versions of Perl before 5.38 that do not have a newer version of
+	  ExtUtils::ParseXS installed.
 
 1.97_01 2026-09-30
 	- Support for OpenSSL 4.0.0. Contributed by Michal Josef Špaček.
