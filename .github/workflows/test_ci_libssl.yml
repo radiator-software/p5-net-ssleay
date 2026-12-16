@@ -1,0 +1,46 @@
+on:
+  workflow_call:
+    inputs:
+      runs_on:
+        description: The GitHub runner image on which this workflow should run.
+        type: string
+      perl_version:
+        description: The Perl (minor) version to test against.
+        type: string
+      libssl:
+        description: The libssl implementation to test against. Must be 'openssl' or 'libressl'.
+        type: string
+      libssl_version:
+        description: The libssl version to test against.
+        type: string
+jobs:
+  test:
+    name: ci-libssl test
+    runs-on: ${{ inputs.runs_on }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+      - name: Install Perl ${{ inputs.perl_version }}
+        uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: ${{ inputs.perl_version }}
+      - name: Download and extract ci-libssl tarball
+        run: |
+          tag="${{ inputs.libssl }}-${{ inputs.libssl_version }}"
+          curl -L "https://github.com/p5-net-ssleay/ci-libssl/releases/download/$tag/$tag-${{ inputs.runs_on }}.tar.xz" \
+                                                                                                                            | tar -C $HOME -Jx
+      - name: Install dependencies
+        run: cpanm --verbose --installdeps --notest .
+      - name: Create makefile
+        run: |
+          LD_LIBRARY_PATH="$HOME/libssl/lib" \
+          OPENSSL_PREFIX="$HOME/libssl" \
+            perl Makefile.PL
+      - name: Build
+        run: |
+          LD_LIBRARY_PATH="$HOME/libssl/lib" \
+            make
+      - name: Test
+        run: |
+          LD_LIBRARY_PATH="$HOME/libssl/lib" \
+            make test
