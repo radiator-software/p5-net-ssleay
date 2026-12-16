@@ -3,8 +3,8 @@
 # - OS: Ubuntu 24.04
 # - Perl: the latest patch release of every minor release since 5.8
 # - libssl: the latest patch release of every minor release between:
-#   - OpenSSL: 0.9.8 and 3.6
-#   - LibreSSL: 2.2 and 4.2
+#   - OpenSSL: 0.9.8 and 4.0
+#   - LibreSSL: 2.2 and 4.3
 #
 # - Non-x86 architectures on Alpine Linux and Ubuntu
 #
@@ -23,297 +23,211 @@ on:
   pull_request:
 
 env:
+  AUTOMATED_TESTING: 1
   PERL_MM_USE_DEFAULT: 1
   RELEASE_TESTING: 0
 
 jobs:
-  ubuntu-openssl:
-    name: 'Ubuntu 24.04 (Perl ${{ matrix.perl }}, OpenSSL ${{ matrix.openssl }})'
-    runs-on: ubuntu-24.04
+  ubuntu-openssl-pre3:
+    name: Ubuntu 24.04 (Perl ${{ matrix.perl }}, OpenSSL ${{ matrix.openssl }})
     strategy:
       fail-fast: false
       matrix:
         perl:
-          - '5.44'
-          - '5.42'
-          - '5.40'
-          - '5.38'
-          - '5.36'
-          - '5.34'
-          - '5.32'
-          - '5.30'
-          - '5.28'
-          - '5.26'
-          - '5.24'
-          - '5.22'
-          - '5.20'
-          - '5.18'
-          - '5.16'
-          - '5.14'
-          - '5.12'
-          - '5.10'
           - '5.8'
+          - '5.10'
+          - '5.12'
+          - '5.14'
+          - '5.16'
+          - '5.18'
+          - '5.20'
+          - '5.22'
+          - '5.24'
+          - '5.26'
+          - '5.28'
+          - '5.30'
+          - '5.32'
+          - '5.34'
+          - '5.36'
+          - '5.38'
+          - '5.40'
+          - '5.42'
+          - '5.44'
         openssl:
-          - '4.0.2'
-          - '3.6.4'
-          - '3.5.8'
-          - '3.4.7'
-          - '3.3.7'
-          - '3.2.6'
-          - '3.1.8'
-          - '3.0.19'
-          - '1.1.1w'
-          - '1.1.0l'
-          - '1.0.2u'
-          - '1.0.1u'
-          - '1.0.0t'
           - '0.9.8zh'
-    steps:
-      - name: Check out
-        uses: actions/checkout@v4
+          - '1.0.0t'
+          - '1.0.1u'
+          - '1.0.2u'
+          - '1.1.0l'
+          - '1.1.1w'
+    uses: ./.github/workflows/test_ci_libssl.yml
+    with:
+      runs_on: ubuntu-24.04
+      perl_version: ${{ matrix.perl }}
+      libssl: openssl
+      libssl_version: ${{ matrix.openssl }}
 
-      - name: Install Perl ${{ matrix.perl }}
-        uses: shogo82148/actions-setup-perl@v1
-        with:
-          perl-version: ${{ matrix.perl }}
-
-      - name: 'Install OpenSSL ${{ matrix.openssl }}'
-        run: |
-          os="ubuntu-24.04"
-          ver="openssl-${{ matrix.openssl }}"
-
-          curl -L "https://github.com/p5-net-ssleay/ci-libssl/releases/download/$ver/$ver-$os.tar.xz" \
-            | tar -C $HOME -Jx
-
-      - name: Install dependencies
-        run: cpanm --quiet --installdeps --notest .
-
-      - name: Create makefile
-        run: |
-          LD_LIBRARY_PATH="$HOME/libssl/lib" \
-          OPENSSL_PREFIX="$HOME/libssl" \
-            perl Makefile.PL
-
-      - name: Build
-        run: |
-          LD_LIBRARY_PATH="$HOME/libssl/lib" \
-            make
-
-      - name: Run test suite
-        run: |
-          LD_LIBRARY_PATH="$HOME/libssl/lib" \
-            make test
-
-  ubuntu-libressl-2x:
-    name: 'Ubuntu 24.04 (Perl ${{ matrix.perl }}, LibreSSL 2.[2-9] ${{ matrix.libressl }})'
-    runs-on: ubuntu-24.04
+  ubuntu-openssl-post3:
+    name: Ubuntu 24.04 (Perl ${{ matrix.perl }}, OpenSSL ${{ matrix.openssl }})
     strategy:
       fail-fast: false
       matrix:
         perl:
-          - '5.44'
-          - '5.42'
-          - '5.40'
-          - '5.38'
-          - '5.36'
-          - '5.34'
-          - '5.32'
-          - '5.30'
-          - '5.28'
-          - '5.26'
-          - '5.24'
-          - '5.22'
-          - '5.20'
-          - '5.18'
-          - '5.16'
-          - '5.14'
-          - '5.12'
-          - '5.10'
           - '5.8'
+          - '5.10'
+          - '5.12'
+          - '5.14'
+          - '5.16'
+          - '5.18'
+          - '5.20'
+          - '5.22'
+          - '5.24'
+          - '5.26'
+          - '5.28'
+          - '5.30'
+          - '5.32'
+          - '5.34'
+          - '5.36'
+          - '5.38'
+          - '5.40'
+          - '5.42'
+          - '5.44'
+        openssl:
+          - '3.0.22'
+          - '3.1.8'
+          - '3.2.6'
+          - '3.3.7'
+          - '3.4.8'
+          - '3.5.10'
+          - '3.6.5'
+          - '4.0.4'
+    uses: ./.github/workflows/test_ci_libssl.yml
+    with:
+      runs_on: ubuntu-24.04
+      perl_version: ${{ matrix.perl }}
+      libssl: openssl
+      libssl_version: ${{ matrix.openssl }}
+
+  ubuntu-libressl-2:
+    name: Ubuntu 24.04 (Perl ${{ matrix.perl }}, LibreSSL ${{ matrix.libressl }})
+    strategy:
+      fail-fast: false
+      matrix:
+        perl:
+          - '5.8'
+          - '5.10'
+          - '5.12'
+          - '5.14'
+          - '5.16'
+          - '5.18'
+          - '5.20'
+          - '5.22'
+          - '5.24'
+          - '5.26'
+          - '5.28'
+          - '5.30'
+          - '5.32'
+          - '5.34'
+          - '5.36'
+          - '5.38'
+          - '5.40'
+          - '5.42'
+          - '5.44'
         libressl:
-          - '2.9.2'
-          - '2.8.3'
-          - '2.7.5'
-          - '2.6.5'
-          - '2.5.5'
-          - '2.4.5'
-          - '2.3.10'
           - '2.2.9'
-    steps:
-      - name: Check out
-        uses: actions/checkout@v4
+          - '2.3.10'
+          - '2.4.5'
+          - '2.5.5'
+          - '2.6.5'
+          - '2.7.5'
+          - '2.8.3'
+          - '2.9.2'
+    uses: ./.github/workflows/test_ci_libssl.yml
+    with:
+      runs_on: ubuntu-24.04
+      perl_version: ${{ matrix.perl }}
+      libssl: libressl
+      libssl_version: ${{ matrix.libressl }}
 
-      - name: Install Perl ${{ matrix.perl }}
-        uses: shogo82148/actions-setup-perl@v1
-        with:
-          perl-version: ${{ matrix.perl }}
-
-      - name: 'Install LibreSSL ${{ matrix.libressl }}'
-        run: |
-          os="ubuntu-24.04"
-          ver="libressl-${{ matrix.libressl }}"
-
-          curl -L "https://github.com/p5-net-ssleay/ci-libssl/releases/download/$ver/$ver-$os.tar.xz" \
-            | tar -C $HOME -Jx
-
-      - name: Install dependencies
-        run: cpanm --quiet --installdeps --notest .
-
-      - name: Create makefile
-        run: |
-          LD_LIBRARY_PATH="$HOME/libssl/lib" \
-          OPENSSL_PREFIX="$HOME/libssl" \
-            perl Makefile.PL
-
-      - name: Build
-        run: |
-          LD_LIBRARY_PATH="$HOME/libssl/lib" \
-            make
-
-      - name: Run test suite
-        run: |
-          LD_LIBRARY_PATH="$HOME/libssl/lib" \
-            make test
-
-  ubuntu-libressl-3x:
-    name: 'Ubuntu 24.04 (Perl ${{ matrix.perl }}, LibreSSL 3.[0-9] ${{ matrix.libressl }})'
-    runs-on: ubuntu-24.04
+  ubuntu-libressl-3:
+    name: Ubuntu 24.04 (Perl ${{ matrix.perl }}, LibreSSL ${{ matrix.libressl }})
     strategy:
       fail-fast: false
       matrix:
         perl:
-          - '5.44'
-          - '5.42'
-          - '5.40'
-          - '5.38'
-          - '5.36'
-          - '5.34'
-          - '5.32'
-          - '5.30'
-          - '5.28'
-          - '5.26'
-          - '5.24'
-          - '5.22'
-          - '5.20'
-          - '5.18'
-          - '5.16'
-          - '5.14'
-          - '5.12'
-          - '5.10'
           - '5.8'
+          - '5.10'
+          - '5.12'
+          - '5.14'
+          - '5.16'
+          - '5.18'
+          - '5.20'
+          - '5.22'
+          - '5.24'
+          - '5.26'
+          - '5.28'
+          - '5.30'
+          - '5.32'
+          - '5.34'
+          - '5.36'
+          - '5.38'
+          - '5.40'
+          - '5.42'
+          - '5.44'
         libressl:
-          - '3.9.2'
-          - '3.8.4'
-          - '3.7.3'
-          - '3.6.3'
-          - '3.5.4'
-          - '3.4.3'
-          - '3.3.6'
-          - '3.2.7'
-          - '3.1.5'
           - '3.0.2'
-    steps:
-      - name: Check out
-        uses: actions/checkout@v4
+          - '3.1.5'
+          - '3.2.7'
+          - '3.3.6'
+          - '3.4.3'
+          - '3.5.4'
+          - '3.6.3'
+          - '3.7.3'
+          - '3.8.4'
+          - '3.9.2'
+    uses: ./.github/workflows/test_ci_libssl.yml
+    with:
+      runs_on: ubuntu-24.04
+      perl_version: ${{ matrix.perl }}
+      libssl: libressl
+      libssl_version: ${{ matrix.libressl }}
 
-      - name: Install Perl ${{ matrix.perl }}
-        uses: shogo82148/actions-setup-perl@v1
-        with:
-          perl-version: ${{ matrix.perl }}
-
-      - name: 'Install LibreSSL ${{ matrix.libressl }}'
-        run: |
-          os="ubuntu-24.04"
-          ver="libressl-${{ matrix.libressl }}"
-
-          curl -L "https://github.com/p5-net-ssleay/ci-libssl/releases/download/$ver/$ver-$os.tar.xz" \
-            | tar -C $HOME -Jx
-
-      - name: Install dependencies
-        run: cpanm --quiet --installdeps --notest .
-
-      - name: Create makefile
-        run: |
-          LD_LIBRARY_PATH="$HOME/libssl/lib" \
-          OPENSSL_PREFIX="$HOME/libssl" \
-            perl Makefile.PL
-
-      - name: Build
-        run: |
-          LD_LIBRARY_PATH="$HOME/libssl/lib" \
-            make
-
-      - name: Run test suite
-        run: |
-          LD_LIBRARY_PATH="$HOME/libssl/lib" \
-            make test
-
-  ubuntu-libressl-4x:
-    name: 'Ubuntu 24.04 (Perl ${{ matrix.perl }}, LibreSSL 4.[0-9] ${{ matrix.libressl }})'
-    runs-on: ubuntu-24.04
+  ubuntu-libressl-4:
+    name: Ubuntu 24.04 (Perl ${{ matrix.perl }}, LibreSSL ${{ matrix.libressl }})
     strategy:
       fail-fast: false
       matrix:
         perl:
-          - '5.44'
-          - '5.42'
-          - '5.40'
-          - '5.38'
-          - '5.36'
-          - '5.34'
-          - '5.32'
-          - '5.30'
-          - '5.28'
-          - '5.26'
-          - '5.24'
-          - '5.22'
-          - '5.20'
-          - '5.18'
-          - '5.16'
-          - '5.14'
-          - '5.12'
-          - '5.10'
           - '5.8'
+          - '5.10'
+          - '5.12'
+          - '5.14'
+          - '5.16'
+          - '5.18'
+          - '5.20'
+          - '5.22'
+          - '5.24'
+          - '5.26'
+          - '5.28'
+          - '5.30'
+          - '5.32'
+          - '5.34'
+          - '5.36'
+          - '5.38'
+          - '5.40'
+          - '5.42'
+          - '5.44'
         libressl:
-          - '4.3.2'
-          - '4.2.1'
-          - '4.1.2'
           - '4.0.0'
-    steps:
-      - name: Check out
-        uses: actions/checkout@v4
-
-      - name: Install Perl ${{ matrix.perl }}
-        uses: shogo82148/actions-setup-perl@v1
-        with:
-          perl-version: ${{ matrix.perl }}
-
-      - name: 'Install LibreSSL ${{ matrix.libressl }}'
-        run: |
-          os="ubuntu-24.04"
-          ver="libressl-${{ matrix.libressl }}"
-
-          curl -L "https://github.com/p5-net-ssleay/ci-libssl/releases/download/$ver/$ver-$os.tar.xz" \
-            | tar -C $HOME -Jx
-
-      - name: Install dependencies
-        run: cpanm --quiet --installdeps --notest .
-
-      - name: Create makefile
-        run: |
-          LD_LIBRARY_PATH="$HOME/libssl/lib" \
-          OPENSSL_PREFIX="$HOME/libssl" \
-            perl Makefile.PL
-
-      - name: Build
-        run: |
-          LD_LIBRARY_PATH="$HOME/libssl/lib" \
-            make
-
-      - name: Run test suite
-        run: |
-          LD_LIBRARY_PATH="$HOME/libssl/lib" \
-            make test
+          - '4.1.2'
+          - '4.2.3'
+          - '4.3.5'
+    uses: ./.github/workflows/test_ci_libssl.yml
+    with:
+      runs_on: ubuntu-24.04
+      perl_version: ${{ matrix.perl }}
+      libssl: libressl
+      libssl_version: ${{ matrix.libressl }}
 
   non_x86_alpine:
     name: "${{ matrix.platform.name }}/Alpine/${{ matrix.alpine_version }} (${{ matrix.package }})"
