@@ -3983,7 +3983,7 @@ X509_check_ip_asc(X509 *cert, const char *address, unsigned int flags = 0)
 
 #endif
 
-#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL 4.0.0 */
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL >= 4.0.0 */
 
 const X509_NAME *
 X509_get_issuer_name(X509 *cert)
@@ -3995,7 +3995,7 @@ X509_get_issuer_name(X509 *cert)
 
 #endif
 
-#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL 4.0.0 */
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL >= 4.0.0 */
 
 const X509_NAME *
 X509_get_subject_name(X509 *cert)
@@ -4201,7 +4201,7 @@ X509_NAME_cmp(const X509_NAME *a, const X509_NAME *b)
 int
 X509_NAME_entry_count(X509_NAME *name)
 
-#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL 4.0.0 */
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL >= 4.0.0 */
 
 const X509_NAME_ENTRY *
 X509_NAME_get_entry(X509_NAME *name, int loc)
@@ -4213,7 +4213,7 @@ X509_NAME_get_entry(X509_NAME *name, int loc)
 
 #endif
 
-#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL 4.0.0 */
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL >= 4.0.0 */
 
 const ASN1_STRING *
 X509_NAME_ENTRY_get_data(X509_NAME_ENTRY *ne)
@@ -4225,7 +4225,7 @@ X509_NAME_ENTRY_get_data(X509_NAME_ENTRY *ne)
 
 #endif
 
-#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL 4.0.0 */
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL >= 4.0.0 */
 
 const ASN1_OBJECT *
 X509_NAME_ENTRY_get_object(X509_NAME_ENTRY *ne)
@@ -4255,7 +4255,7 @@ X509_CRL_sort(X509_CRL *x)
 long
 X509_CRL_get_version(X509_CRL *x)
 
-#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL 4.0.0 */
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL >= 4.0.0 */
 
 const X509_NAME *
 X509_CRL_get_issuer(X509_CRL *x)
@@ -4398,7 +4398,7 @@ X509_REQ_new()
 void
 X509_REQ_free(X509_REQ *x)
 
-#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL 4.0.0 */
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL >= 4.0.0 */
 
 const X509_NAME *
 X509_REQ_get_subject_name(X509_REQ *x)
@@ -4462,7 +4462,7 @@ P_X509_REQ_get_attr(req,n)
         X509_ATTRIBUTE * att;
         int count, i;
         ASN1_STRING * s;
-#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL 4.0.0 */
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL >= 4.0.0 */
         const ASN1_TYPE * t;
 #else
         ASN1_TYPE * t;
@@ -4585,7 +4585,7 @@ P_X509_copy_extensions(x509_req,x509,override=1)
     PREINIT:
         STACK_OF(X509_EXTENSION) *exts = NULL;
         X509_EXTENSION *ext, *tmpext;
-#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL 4.0.0 */
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL >= 4.0.0 */
         const ASN1_OBJECT *obj;
 #else
         ASN1_OBJECT *obj;
@@ -4702,7 +4702,7 @@ X509_get_subjectAltNames(cert)
 	X509 *      cert
 	PREINIT:
 	int                    i, j, count = 0;
-#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL 4.0.0 */
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL >= 4.0.0 */
 	const X509_EXTENSION   *subjAltNameExt = NULL;
 #else
 	X509_EXTENSION         *subjAltNameExt = NULL;
@@ -4944,7 +4944,7 @@ X509_get_ext_by_NID(x,nid,loc=-1)
 	int nid
 	int loc
 
-#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL 4.0.0 */
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL >= 4.0.0 */
 
 const X509_EXTENSION *
 X509_get_ext(X509 *x, int loc)
@@ -4959,7 +4959,7 @@ X509_get_ext(X509 *x, int loc)
 int
 X509_EXTENSION_get_critical(X509_EXTENSION *ex)
 
-#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL 4.0.0 */
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL >= 4.0.0 */
 
 const ASN1_OCTET_STRING *
 X509_EXTENSION_get_data(X509_EXTENSION *ne)
@@ -4971,7 +4971,7 @@ X509_EXTENSION_get_data(X509_EXTENSION *ne)
 
 #endif
 
-#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL 4.0.0 */
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL >= 4.0.0 */
 
 const ASN1_OBJECT *
 X509_EXTENSION_get_object(X509_EXTENSION *ex)
@@ -4995,7 +4995,7 @@ X509_CRL_get_ext_by_NID(x,ni,loc=-1)
         int ni
         int loc
 
-#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL 4.0.0 */
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL >= 4.0.0 */
 
 const X509_EXTENSION *
 X509_CRL_get_ext(X509_CRL *x, int loc)
@@ -5255,7 +5255,26 @@ P_ASN1_STRING_get(s,utf8_decode=0)
         if (utf8_decode) sv_utf8_decode(u8);
         XPUSHs(sv_2mortal(u8));
 
-#if (OPENSSL_VERSION_NUMBER >= 0x1010000f && !defined(LIBRESSL_VERSION_NUMBER)) || (LIBRESSL_VERSION_NUMBER >= 0x2070000fL)
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL >= 4.0.0 */
+
+const ASN1_TIME *
+X509_get0_notBefore(const X509 *cert)
+
+const ASN1_TIME *
+X509_get0_notAfter(const X509 *cert)
+
+ASN1_TIME *
+X509_getm_notBefore(X509 *cert)
+	ALIAS:
+		X509_get_notBefore = 1
+
+ASN1_TIME *
+X509_getm_notAfter(X509 *cert)
+	ALIAS:
+		X509_get_notAfter = 1
+
+#else /* Really an #elif */
+#if (OPENSSL_VERSION_NUMBER >= 0x1010000fL && !defined(LIBRESSL_VERSION_NUMBER)) || (LIBRESSL_VERSION_NUMBER >= 0x2070000fL) /* OpenSSL >= 1.1.0, LibreSSL >= 2.7.0 */
 
 const ASN1_TIME *
 X509_get0_notBefore(const X509 *cert)
@@ -5273,7 +5292,7 @@ X509_getm_notAfter(const X509 *cert)
 	ALIAS:
 		X509_get_notAfter = 1
 
-#else /* plain get_ is deprecated */
+#else /* OpenSSL < 1.1.0, LibreSSL < 2.7.0 */
 
 ASN1_TIME *
 X509_get_notBefore(X509 *cert)
@@ -5287,7 +5306,8 @@ X509_get_notAfter(X509 *cert)
 		X509_get0_notAfter = 1
 		X509_getm_notAfter = 2
 
-#endif
+#endif /* OpenSSL < 1.1.0, LibreSSL < 2.7.0 */
+#endif /* OpenSSL >= 4.0.0 */
 
 ASN1_TIME *
 X509_gmtime_adj(s, adj)
@@ -8284,7 +8304,7 @@ void
 X509_get_X509_PUBKEY(x)
    const X509 *x
    PREINIT:
-#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL 4.0.0 */
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L /* OpenSSL >= 4.0.0 */
    const X509_PUBKEY *pkey;
 #else
    X509_PUBKEY *pkey;
