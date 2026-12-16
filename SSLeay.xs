@@ -5137,8 +5137,17 @@ X509_STORE_set1_param(ctx, pm)
 
 #endif
 
+#if defined(LIBRESSL_VERSION_NUMBER) && LIBRESSL_VERSION_NUMBER >= 0x4000000fL /* LibreSSL >= 4.0.0 */
+
+const X509_LOOKUP_METHOD *
+X509_LOOKUP_hash_dir()
+
+#else
+
 X509_LOOKUP_METHOD *
 X509_LOOKUP_hash_dir()
+
+#endif
 
 void
 X509_LOOKUP_add_dir(lookup, dir, type)
