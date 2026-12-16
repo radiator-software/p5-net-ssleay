@@ -21,7 +21,7 @@ Perl 5.8.1 or higher.
 One of the following libssl implementations:
 
 * Any stable release of OpenSSL (https://www.openssl.org) in the
-  0.9.8 - 4.0 branches, except for OpenSSL 0.9.8 - 0.9.8b.
+  0.9.8 - 4.1 branches, except for OpenSSL 0.9.8 - 0.9.8b.
 * Any stable release of LibreSSL (https://www.libressl.org) in the
   2.0 - 4.3 series, except for LibreSSL 3.2.2 and 3.2.3.
 
