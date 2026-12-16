@@ -21,6 +21,10 @@ Revision history for Perl extension Net::SSLeay.
 	- Remove the dependency on the AutoLoader, DynaLoader and vars modules - none
 	  of these are necessary when running under Perl 5.8.1 onwards. Thanks to
 	  Graham Knop for the patch.
+	- Eliminate discarded qualifier compiler warnings under OpenSSL 4.0.0 and
+	  above. This occurred because several functions that accept or return
+	  various `X509_*` and `ASN1_*` types now include `const` qualifiers for those
+	  types in OpenSSL 4.0.0 onwards. Thanks to Shoichi Kaji for the patch.
 
 1.97_01 2026-09-30
 	- Support for OpenSSL 4.0.0. Contributed by Michal Josef Špaček.
