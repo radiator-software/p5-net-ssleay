@@ -1,6 +1,6 @@
 Revision history for Perl extension Net::SSLeay.
 
-1.97_02 ????
+1.97_02 2026-12-17
 	- Document Net-SSLeay's support for OpenSSL 4.0 and LibreSSL 4.3.
 	- Fix ten memory leaks in 39_pkcs12.t, caused by memory allocated to four
 	  EVP_PKEYs and six X509s not being freed before they are garbage-collected.
