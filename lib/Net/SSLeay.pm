@@ -68,7 +68,7 @@ our $how_random = 512;
 #   inc/Test/Net/SSLeay.pm
 #   inc/Test/Net/SSLeay/Socket.pm
 #   lib/Net/SSLeay/Handle.pm
-our $VERSION = '1.97_02';
+our $VERSION = '1.97_03';
 
 our @ISA = qw(Exporter);
 

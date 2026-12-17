@@ -1,6 +1,6 @@
 Revision history for Perl extension Net::SSLeay.
 
-????
+1.97_03 2026-12-17
 	- In Net::SSLeay::Handle, perform character set and length validation on the
 	  server hostname and port number before connecting via a proxy. Remediates
 	  CVE-2026-92292. Thanks to Michal Josef Špaček for the report.
