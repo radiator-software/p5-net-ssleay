@@ -4,7 +4,7 @@
 # - Perl: the latest patch release of every minor release since 5.8
 # - libssl: the latest patch release of every minor release between:
 #   - OpenSSL: 0.9.8 and 4.1
-#   - LibreSSL: 2.2 and 4.3
+#   - LibreSSL: 2.2 and 4.4
 #
 # - Non-x86 architectures on Alpine Linux and Ubuntu
 #
@@ -223,6 +223,7 @@ jobs:
           - '4.1.2'
           - '4.2.3'
           - '4.3.5'
+          - '4.4.1'
     uses: ./.github/workflows/test_ci_libssl.yml
     with:
       runs_on: ubuntu-24.04
