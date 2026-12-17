@@ -4353,7 +4353,7 @@ Check openssl doc L<https://www.openssl.org/docs/manmaster/man3/SSL_get_peer_cer
 
 =item * get_verified_chain
 
-B<COMPATIBILITY:> not available in Net-SSLeay-1.97_01 and before; requires at least OpenSSL 1.1.0 or at least LibreSSL 3.5.0
+B<COMPATIBILITY:> available in Net-SSLeay-1.98 onwards; requires at least OpenSSL 1.1.0 or at least LibreSSL 3.5.0
 
 Get the verified certificate chain of the peer, i.e. the chain built during
 certificate verification, including the peer certificate and the trust anchor.
