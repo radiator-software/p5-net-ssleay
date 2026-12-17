@@ -34,6 +34,8 @@ Revision history for Perl extension Net::SSLeay.
 	  versions of Perl before 5.38 that do not have a newer version of
 	  ExtUtils::ParseXS installed.
 	- Document Net-SSLeay's support for OpenSSL 4.1.
+	- Expose SSL_get0_verified_chain. Requires at least OpenSSL 1.1.0 or LibreSSL
+	  3.5.0. Thanks to Steffen Ullrich for the patch.
 
 1.97_01 2026-09-30
 	- Support for OpenSSL 4.0.0. Contributed by Michal Josef Špaček.
