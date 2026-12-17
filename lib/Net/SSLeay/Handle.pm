@@ -231,7 +231,19 @@ sub make_socket {
     my $phost = $Net::SSLeay::proxyhost;
     my $pport = $Net::SSLeay::proxyhost ? $Net::SSLeay::proxyport : $port;
 
-    my $dest_ip     = gethostbyname($phost || $host);
+    if ( defined $phost ) {
+        # We can't meaningfully verify the hostname beyond this, because it will
+        # be resolved by the proxy server, not by us:
+        if ( $host !~ /[a-z0-9._-]{1,253}/i ) {
+            die 'invalid hostname for CONNECT request';
+        }
+        if ( $port =~ /[^0-9]/ ) {
+            die 'invalid port number for CONNECT request';
+        }
+    }
+
+    my $dest        = defined $phost ? $phost : $host;
+    my $dest_ip     = gethostbyname($dest) or die "gethostbyname: $!";
     my $host_params = sockaddr_in($pport, $dest_ip);
     
     socket(my $socket, &PF_INET(), &SOCK_STREAM(), 0) or die "socket: $!";
