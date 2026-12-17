@@ -3250,7 +3250,7 @@ SSL_get_peer_cert_chain(s)
 #if (!defined(LIBRESSL_VERSION_NUMBER) && (OPENSSL_VERSION_NUMBER >= 0x1010000fL)) || (defined(LIBRESSL_VERSION_NUMBER) && (LIBRESSL_VERSION_NUMBER >= 0x3050000fL)) /* LibreSSL >= 3.5.0, OpenSSL >= 1.1.0 */
 
 void
-SSL_get_verified_chain(s)
+SSL_get0_verified_chain(s)
      SSL *              s
     PREINIT:
         STACK_OF(X509) *chain = NULL;

@@ -1,12 +1,12 @@
-# Tests for get_verified_chain
+# Tests for get0_verified_chain
 
 use lib 'inc';
 
 use Net::SSLeay;
 use Test::Net::SSLeay qw(can_fork data_file_path initialise_libssl new_ctx tcp_socket);
 
-if (!defined &Net::SSLeay::get_verified_chain) {
-    plan skip_all => "No get_verified_chain()";
+if (!defined &Net::SSLeay::get0_verified_chain) {
+    plan skip_all => "No get0_verified_chain()";
 } elsif (!can_fork()) {
     plan skip_all => "fork() not supported on this system";
 } else {
@@ -71,8 +71,8 @@ Net::SSLeay::CTX_load_verify_locations($ctx, $ca_file_pem, '');
 Net::SSLeay::CTX_set_verify($ctx, Net::SSLeay::VERIFY_PEER());
 my $ssl = Net::SSLeay::new($ctx);
 
-my @chain = Net::SSLeay::get_verified_chain($ssl);
-is(scalar @chain, 0, 'get_verified_chain is empty before handshake');
+my @chain = Net::SSLeay::get0_verified_chain($ssl);
+is(scalar @chain, 0, 'get0_verified_chain is empty before handshake');
 
 Net::SSLeay::set_fd($ssl, $cl);
 is(Net::SSLeay::connect($ssl), 1, 'connect');
@@ -82,9 +82,9 @@ is(Net::SSLeay::connect($ssl), 1, 'connect');
 is_deeply([subjects(Net::SSLeay::get_peer_cert_chain($ssl))],
 	  [@subject{qw(simple-cert verify-ca)}],
 	  'get_peer_cert_chain has peer and unrelated certificate');
-is_deeply([subjects(Net::SSLeay::get_verified_chain($ssl))],
+is_deeply([subjects(Net::SSLeay::get0_verified_chain($ssl))],
 	  [@subject{qw(simple-cert intermediate-ca root-ca)}],
-	  'get_verified_chain has peer, intermediate and root certificate');
+	  'get0_verified_chain has peer, intermediate and root certificate');
 
 Net::SSLeay::shutdown($ssl);
 Net::SSLeay::free($ssl);
