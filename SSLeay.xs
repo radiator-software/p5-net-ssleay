@@ -3247,7 +3247,7 @@ SSL_get_peer_cert_chain(s)
 	    XPUSHs(sv_2mortal(newSViv(PTR2IV(x))));
 	}
 
-#if (!defined(LIBRESSL_VERSION_NUMBER) && (OPENSSL_VERSION_NUMBER >= 0x1010000fL)) || (defined(LIBRESSL_VERSION_NUMBER) && (LIBRESSL_VERSION_NUMBER >= 0x3050000fL)) /* LibreSSL >= 3.5.0, OpenSSL >= 1.1.0 */
+#if (!defined(LIBRESSL_VERSION_NUMBER) && (OPENSSL_VERSION_NUMBER >= 0x1010000fL)) || (defined(LIBRESSL_VERSION_NUMBER) && (LIBRESSL_VERSION_NUMBER >= 0x3050000fL)) /* OpenSSL >= 1.1.0, LibreSSL >= 3.5.0 */
 
 void
 SSL_get0_verified_chain(s)
