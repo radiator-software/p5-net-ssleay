@@ -187,6 +187,7 @@ t/external/ocsp.t
 t/handle/external/10_destroy.t
 t/handle/external/50_external.t
 t/handle/local/05_use.t
+t/handle/local/80_CVE-2026-92292.t
 t/local/01_pod.t
 t/local/02_pod_coverage.t
 t/local/03_use.t
