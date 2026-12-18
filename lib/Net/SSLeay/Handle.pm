@@ -56,7 +56,7 @@ you need to add to your program is the tie function as in:
 
 our @ISA = qw(Exporter);
 our @EXPORT_OK = qw(shutdown);
-our $VERSION = '1.98';
+our $VERSION = '2.00';
 
 my $Initialized;       #-- only _initialize() once
 my $Debug = 0;         #-- pretty hokey
