@@ -1,6 +1,35 @@
 Revision history for Perl extension Net::SSLeay.
 
-1.97_02 ????
+????
+	- Expose X509_VERIFY_PARAM_get_hostflags(). Add tests and
+	  documentation. Thanks to GitHub user KarthickCodes87 for
+	  the patch.
+
+2.00 2026-12-18
+	- New stable release that remediates CVE-2026-92292 in Net::SSLeay::Handle,
+	  which was not fully remediated in version 1.98.
+
+1.98 2026-12-18
+	- New stable release incorporating all changes from developer releases 1.97_01
+	  to 1.97_03.
+	- Summary of major changes since version 1.96:
+	  - The remediation of CVE-2026-92292, a medium-severity injection
+	    vulnerability in all prior versions of Net::SSLeay::Handle.
+	  - Official support for all stable releases of OpenSSL 4.0 and 4.1 and
+	    LibreSSL 4.3 and 4.4.
+	  - The exposure of libssl's get0_verified_chain function, which returns the
+	    peer's verified certificate chain.
+	  - A fix for a memory leak in Net::SSLeay::Handle that is triggered when the
+	    handle is not explicitly closed.
+	  - The elimination of all discarded qualifier compiler warnings when building
+	    against any supported version of OpenSSL or LibreSSL.
+
+1.97_03 2026-12-17
+	- In Net::SSLeay::Handle, perform character set and length validation on the
+	  server hostname and port number before connecting via a proxy. Remediates
+	  CVE-2026-92292. Thanks to Michal Josef Špaček for the report.
+
+1.97_02 2026-12-17
 	- Document Net-SSLeay's support for OpenSSL 4.0 and LibreSSL 4.3.
 	- Fix ten memory leaks in 39_pkcs12.t, caused by memory allocated to four
 	  EVP_PKEYs and six X509s not being freed before they are garbage-collected.
@@ -18,6 +47,25 @@ Revision history for Perl extension Net::SSLeay.
 	  not being freed before they are garbage-collected. Thanks to NATARAJ (Nikolay
 	  Shaplov) for the patch.
 	- Ensure Net-SSLeay and its test suite behave correctly under Perl 5.44.
+	- Remove the dependency on the AutoLoader, DynaLoader and vars modules - none
+	  of these are necessary when running under Perl 5.8.1 onwards. Thanks to
+	  Graham Knop for the patch.
+	- Eliminate discarded qualifier compiler warnings under OpenSSL 4.0.0 and
+	  above. This occurred because several functions that accept or return
+	  various X509_* and ASN1_* types now include const qualifiers for those
+	  types in OpenSSL 4.0.0 onwards. Thanks to Shoichi Kaji for the patch.
+	- Eliminate a discarded qualifier compiler warning under LibreSSL 4.0.0 and
+	  above. This occurred because X509_LOOKUP_hash_dir's return type includes a
+	  const qualifier in LibreSSL 4.0.0 onwards.
+	- Avoid using the #elif C preprocessor directive in SSLeay.xs due to a bug
+	  in ExtUtils::ParseXS <= 3.47 that results in the directive being ignored,
+	  potentially causing unexpected behaviour when building Net-SSLeay under
+	  versions of Perl before 5.38 that do not have a newer version of
+	  ExtUtils::ParseXS installed.
+	- Document Net-SSLeay's support for OpenSSL 4.1.
+	- Expose SSL_get0_verified_chain. Requires at least OpenSSL 1.1.0 or LibreSSL
+	  3.5.0. Thanks to Steffen Ullrich for the patch.
+	- Document Net-SSLeay's support for LibreSSL 4.4.
 
 1.97_01 2026-09-30
 	- Support for OpenSSL 4.0.0. Contributed by Michal Josef Špaček.

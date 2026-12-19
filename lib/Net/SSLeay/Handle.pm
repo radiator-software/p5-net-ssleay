@@ -54,10 +54,9 @@ you need to add to your program is the tie function as in:
 
 =cut
 
-use vars qw(@ISA @EXPORT_OK $VERSION);
-@ISA = qw(Exporter);
-@EXPORT_OK = qw(shutdown);
-$VERSION = '1.97_01';
+our @ISA = qw(Exporter);
+our @EXPORT_OK = qw(shutdown);
+our $VERSION = '2.00';
 
 my $Initialized;       #-- only _initialize() once
 my $Debug = 0;         #-- pretty hokey
@@ -232,7 +231,19 @@ sub make_socket {
     my $phost = $Net::SSLeay::proxyhost;
     my $pport = $Net::SSLeay::proxyhost ? $Net::SSLeay::proxyport : $port;
 
-    my $dest_ip     = gethostbyname($phost || $host);
+    if ( defined $phost ) {
+        # We can't meaningfully verify the hostname beyond this, because it will
+        # be resolved by the proxy server, not by us:
+        if ( $host !~ /^[a-z0-9._-]{1,253}$/i ) {
+            die 'Invalid hostname for CONNECT request';
+        }
+        if ( $port =~ /[^0-9]/ ) {
+            die 'Invalid port number for CONNECT request';
+        }
+    }
+
+    my $dest        = defined $phost ? $phost : $host;
+    my $dest_ip     = gethostbyname($dest) or die "gethostbyname: $!";
     my $host_params = sockaddr_in($pport, $dest_ip);
     
     socket(my $socket, &PF_INET(), &SOCK_STREAM(), 0) or die "socket: $!";
