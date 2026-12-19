@@ -10,7 +10,7 @@ plan tests => 5;
 initialise_libssl();
 
 SKIP: {
-    skip 'X509_VERIFY_PARAM_get_hostflags not available (requires OpenSSL 1.1.0+, not LibreSSL)', 5
+    skip 'X509_VERIFY_PARAM_get_hostflags not available (requires OpenSSL 1.1.0i+ or LibreSSL 4.3.0+)', 5
         unless exists &Net::SSLeay::X509_VERIFY_PARAM_get_hostflags;
 
     my $param = Net::SSLeay::X509_VERIFY_PARAM_new();

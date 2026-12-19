@@ -7976,7 +7976,7 @@ X509_VERIFY_PARAM_get0_peername(param)
 
 #endif /* OpenSSL 1.0.2-beta2, LibreSSL 2.7.0 */
 
-#if OPENSSL_VERSION_NUMBER >= 0x1010000fL && !defined(LIBRESSL_VERSION_NUMBER) /* OpenSSL 1.1.0 */
+#if (OPENSSL_VERSION_NUMBER >= 0x1010009fL && !defined(LIBRESSL_VERSION_NUMBER)) || (LIBRESSL_VERSION_NUMBER >= 0x4030000fL)  /* OpenSSL 1.1.0i, LibreSSL 4.3.0 */
 
 unsigned int
 X509_VERIFY_PARAM_get_hostflags(param)

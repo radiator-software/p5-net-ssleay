@@ -8779,11 +8779,11 @@ B<COMPATIBILITY:> not available in Net-SSLeay-1.82 and before; requires at least
 See also OpenSSL docs,  L</X509_VERIFY_PARAM_add1_host> and L</X509_VERIFY_PARAM_set1_host> for more information.
 The flags for controlling wildcard checks and other features are defined in OpenSSL docs.
 
-Check openssl doc L<https://www.openssl.org/docs/manmaster/man3/X509_VERIFY_PARAM_set_flags.html>
+Check openssl doc L<https://docs.openssl.org/master/man3/X509_VERIFY_PARAM_set_hostflags/>
 
 =item * X509_VERIFY_PARAM_get_hostflags
 
-B<COMPATIBILITY:> requires atleast OpenSSL 1.1.0; not supported by LibreSSL
+B<COMPATIBILITY:>  not available in Net-SSLeay-2.00 and before; requires at least OpenSSL 1.1.0i or LibreSSL 4.3.0
 
 Returns the current host flags set in $param.
 
@@ -8792,9 +8792,9 @@ Returns the current host flags set in $param.
     #
     # returns: (unsigned int) current host flags (bitmask)
 
-For more details about returned flags bitmask see L</X509_VERIFY_PARAM_set_flags>.
+For more details about returned flags bitmask see L</X509_VERIFY_PARAM_set_hostflags>.
 
-Check openssl doc L<https://www.openssl.org/docs/manmaster/man3/X509_VERIFY_PARAM_set_flags.html>
+Check openssl doc L<https://docs.openssl.org/master/man3/X509_VERIFY_PARAM_set_hostflags/>
 
 =item * X509_VERIFY_PARAM_set_purpose
 
