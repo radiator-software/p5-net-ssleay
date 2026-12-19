@@ -1,5 +1,9 @@
 Revision history for Perl extension Net::SSLeay.
 
+????
+	- Net::SSLeay::Handle now also rejects a server hostname that ends in a
+	  newline before connecting via a proxy.
+
 2.00 2026-12-18
 	- New stable release that remediates CVE-2026-92292 in Net::SSLeay::Handle,
 	  which was not fully remediated in version 1.98.
