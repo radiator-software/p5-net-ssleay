@@ -46,6 +46,11 @@ is(Net::SSLeay::X509_NAME_cmp($ca_issuer, $ca_subject), 0, "X509_NAME_cmp");
      $r = Crypt::OpenSSL::Bignum->bless_pointer($bn);
      is($r->to_decimal(), Net::SSLeay::RSA_F4(), 'Crypt::OpenSSL::Bignum exponent twice');
   }
+
+  # Free the memory allocated to the BIGNUMs returned by RSA_get_key_parameters.
+  for (@params) {
+    Net::SSLeay::BN_free($_);
+  }
  
   ok(my $x509  = Net::SSLeay::X509_new(), "X509_new");
   ok(Net::SSLeay::X509_set_pubkey($x509,$pk), "X509_set_pubkey");
@@ -107,13 +112,13 @@ is(Net::SSLeay::X509_NAME_cmp($ca_issuer, $ca_subject), 0, "X509_NAME_cmp");
   like(my $key_pem1 = Net::SSLeay::PEM_get_string_PrivateKey($pk), qr/-----BEGIN (RSA )?PRIVATE KEY-----/, "PEM_get_string_PrivateKey+nopasswd");        
   SKIP: {
       # PEM_get_string_PrivateKey uses DES in CBC mode as the default
-      # key encryption algorithm. Upcoming Net::SSLeay version 2.00 is
+      # key encryption algorithm. Net::SSLeay version 3.00 is
       # likely to remove obsolete functionality. This includes
       # updating PEM_get_stringPrivateKey default algorithm from
       # EVP_des_cbc() to, for example, EVP_aes_128_cbc(). When this is
       # done, this SKIP block and everything in it, besides the test
       # itself, can be removed.
-      fail("Legacy provider still used with Net::SSLeay version $Net::SSLeay::VERSION") if $Net::SSLeay::VERSION =~ m/^2/s;
+      fail("Legacy provider still used with Net::SSLeay version $Net::SSLeay::VERSION") if $Net::SSLeay::VERSION =~ m/^3/s;
       if (defined &Net::SSLeay::OSSL_PROVIDER_load &&
 	  !Net::SSLeay::OSSL_PROVIDER_load(undef, 'legacy'))
       {
