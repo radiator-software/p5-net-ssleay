@@ -6,6 +6,9 @@ Revision history for Perl extension Net::SSLeay.
 	  the patch.
 	- In Net::SSLeay::Handle, reject server hostnames containing a trailing
 	  newline before connecting via a proxy. Thanks to Peter Zmatek for the patch.
+	- Expose the group functions SSL_get1_groups, SSL_get_shared_group,
+	  SSL_get_negotiated_group and SSL_group_to_name. Thanks to Michal Josef
+	  Špaček for the patch.
 
 2.00 2026-12-18
 	- New stable release that remediates CVE-2026-92292 in Net::SSLeay::Handle,
