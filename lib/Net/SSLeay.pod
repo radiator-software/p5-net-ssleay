@@ -10179,7 +10179,7 @@ Return values:
 
 =item * 0 if the index n is out of range
 
-=item * If the NID is unknown, returns the bitwise OR of TLSEXT_nid_unknown (0x1000000) and the group id
+=item * If the NID is unknown, returns the bitwise OR of TLSEXT_nid_unknown (0x1000000) and the group ID
 
 =back
 
@@ -10198,7 +10198,7 @@ Check openssl doc L<https://docs.openssl.org/master/man3/SSL_get_shared_group/>
 =item * get_negotiated_group
 
 This function returns the NID of the group used for the key exchange.
-It should be called after the handshake is complete. Returns NID_undef if
+It should be called after the handshake is complete. Returns C<NID_undef> if
 no group was negotiated or before the handshake.
 
     my $group_nid = Net::SSLeay::get_negotiated_group($ssl);
