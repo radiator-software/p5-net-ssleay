@@ -7038,7 +7038,7 @@ SSL_set1_groups_list(ssl,list)
 
 #endif
 
-#if SSL_CTRL_GET_GROUPS
+#ifdef SSL_CTRL_GET_GROUPS
 
 void
 SSL_get1_groups(SSL *s)
@@ -7063,18 +7063,18 @@ SSL_get1_groups(SSL *s)
 	}
 	Safefree(out);
 
-#endif
+#endif /* SSL_CTRL_GET_GROUPS */
 
-#if SSL_CTRL_GET_SHARED_GROUP
+#ifdef SSL_CTRL_GET_SHARED_GROUP
 
 int
 SSL_get_shared_group(ssl,n)
      SSL * ssl
      int   n
 
-#endif
+#endif /* SSL_CTRL_GET_SHARED_GROUP */
 
-#if OPENSSL_VERSION_NUMBER >= 0x30000000L
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L /* OpenSSL >= 3.0.0 */
 
 int
 SSL_get_negotiated_group(ssl)
@@ -7096,9 +7096,7 @@ SSL_group_to_name(ssl, id)
      SSL * ssl
      int   id
 
-#endif
-
-
+#endif /* OPENSSL_VERSION_NUMBER >= 0x30000000L */
 
 #endif
 

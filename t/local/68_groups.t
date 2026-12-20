@@ -99,7 +99,7 @@ sub _do_handshake {
     my ($client, $server) = @_;
 
     my ($client_done, $server_done);
-    for(my $tries = 0; $tries < 10 and !$client_done || !$server_done; $tries++) {
+    for (my $tries = 0; $tries < 10 and !$client_done || !$server_done; $tries++) {
         $client_done ||= $client->handshake || 0;
         $server_done ||= $server->handshake || 0;
 
@@ -132,7 +132,6 @@ sub _group_name_to_nid_and_name {
     );
     return $groups{$name} || 0;
 }
-
 
 {
     package _minSSL;
@@ -221,5 +220,4 @@ sub _group_name_to_nid_and_name {
         $DEBUG && warn "[$self->{id}] ".Net::SSLeay::ERR_error_string($err)."\n";
         return;
     }
-
 }
