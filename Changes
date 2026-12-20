@@ -4,6 +4,8 @@ Revision history for Perl extension Net::SSLeay.
 	- Expose X509_VERIFY_PARAM_get_hostflags(). Add tests and
 	  documentation. Thanks to GitHub user KarthickCodes87 for
 	  the patch.
+	- In Net::SSLeay::Handle, reject server hostnames containing a trailing
+	  newline before connecting via a proxy. Thanks to Peter Zmatek for the patch.
 
 2.00 2026-12-18
 	- New stable release that remediates CVE-2026-92292 in Net::SSLeay::Handle,
