@@ -1,6 +1,6 @@
 Revision history for Perl extension Net::SSLeay.
 
-????
+2.01_01 2026-12-22
 	- Expose X509_VERIFY_PARAM_get_hostflags(). Add tests and
 	  documentation. Thanks to GitHub user KarthickCodes87 for
 	  the patch.
